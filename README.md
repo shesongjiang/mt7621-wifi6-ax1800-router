@@ -1,5 +1,15 @@
 # 【MT7621】WiFi6 AX1800 无线路由器
 
+> **作者声明**
+>
+> 本仓库是该开源硬件项目的 GitHub 文档仓库,完整 EDA 工程文件托管在[嘉立创开源硬件平台](https://oshwhub.com/ssj1322320585/wifi6ax1800-wireless-router)。
+> 项目本着分享精神开源,仅供学习交流与硬件参考;若你参考本设计、修改或进行二次开发,请在你的项目说明中附上以下原始链接,尊重原作者劳动成果:
+>
+> - 原始 GitHub 仓库:<https://github.com/shesongjiang/mt7621-wifi6-ax1800-router>
+> - 立创开源项目:<https://oshwhub.com/ssj1322320585/wifi6ax1800-wireless-router>
+>
+> 如有疑问、交流或合作意向,请联系作者邮箱:1322320585@qq.com
+
 > **立创开源平台项目地址(含完整 EDA 工程、附件资料):**
 > <https://oshwhub.com/ssj1322320585/wifi6ax1800-wireless-router>
 
@@ -45,83 +55,83 @@
 
 原理框图:主控 MT7621A(路由、交换、连接);无线 2×2 2.4GHz WiFi 6(MT7975DN)+ 2×2 5GHz WiFi 6(MT7905DAN)via PCIe;有线 5 口千兆交换机;存储 SPI Flash + DDR3 SDRAM;扩展 USB;GPIO 接 LED 与按键。
 
-![](https://image.lceda.cn/oshwhub/pullImage/72db163c42664ecfa0ff9618e5b924f5.png)
+![](images/72db163c42664ecfa0ff9618e5b924f5.png)
 
 ### 电源输入
 
 使用 Type-C 接口输入 5V,减少一路 DC-DC,CC 数据线下拉 5.1K 电阻,让适配器识别为用电器。
 
-![](https://image.lceda.cn/oshwhub/pullImage/60d27a294b4a4fb6855d327d1083ed42.png)
+![](images/60d27a294b4a4fb6855d327d1083ed42.png)
 
 ### CPU 供电
 
 使用一颗 EA3059,支持 4 路输出,减少 DC-DC 布局大小。
 
-![](https://image.lceda.cn/oshwhub/pullImage/939efa6f102348819abbd4bbb6aef9fc.png)
+![](images/939efa6f102348819abbd4bbb6aef9fc.png)
 
 ### FLASH 电路
 
 使用一颗 W25Q128JVSIQ 作为固件存放 Flash。
 
-![](https://image.lceda.cn/oshwhub/pullImage/54278468ac3f4c26a7a03d807853e346.png)
+![](images/54278468ac3f4c26a7a03d807853e346.png)
 
 ### USB 接口
 
 常规 USB 接口,串联共模电感减少干扰。
 
-![](https://image.lceda.cn/oshwhub/pullImage/baebf10d415e4b428cbf070a978097da.png)
+![](images/baebf10d415e4b428cbf070a978097da.png)
 
 ### DDR 电路
 
 DDR 使用一颗 NT5CC128M16JR-EK,DDR 供电使用 1117-1.5V。
 
-![](https://image.lceda.cn/oshwhub/pullImage/5632be9a9e034cfebc2c2ae6e54a00cc.png)
+![](images/5632be9a9e034cfebc2c2ae6e54a00cc.png)
 
 ### 网口电路
 
 使用 MT7621 的 P0~P3 网口,一体式网络变压器接 RJ45。
 
-![](https://image.lceda.cn/oshwhub/pullImage/19a5e58459d54b43967a6b8056805e71.png)
-![](https://image.lceda.cn/oshwhub/pullImage/d2a349c15fb14d7ca096d9af4b13b775.png)
+![](images/19a5e58459d54b43967a6b8056805e71.png)
+![](images/d2a349c15fb14d7ca096d9af4b13b775.png)
 
 ### 硬件配置、LED 和按键
 
 CPU 硬件配置根据实际使用上件。SYS 指示灯使用 GPIO_0,POWER_LED 使用 GPIO_16,复位按键使用 GPIO_18。
 
-![](https://image.lceda.cn/oshwhub/pullImage/caa8728ad1d9472c9b3bf037895175dd.png)
-![](https://image.lceda.cn/oshwhub/pullImage/b7fcb81c07594d4980298c8c75074436.png)
+![](images/caa8728ad1d9472c9b3bf037895175dd.png)
+![](images/b7fcb81c07594d4980298c8c75074436.png)
 
 ### WiFi 电路
 
 使用 MT7905 + MT7975 套片,接到 MT7621 的 PCIE0 和 PCIE1。
 
-![](https://image.lceda.cn/oshwhub/pullImage/a675893fce984d0b832c66afa9ddf23a.png)
-![](https://image.lceda.cn/oshwhub/pullImage/534e4439d9234109a9b6e40ace91dc74.png)
-![](https://image.lceda.cn/oshwhub/pullImage/741b779b0771434e947eeb3b97e3f27b.png)
+![](images/a675893fce984d0b832c66afa9ddf23a.png)
+![](images/534e4439d9234109a9b6e40ace91dc74.png)
+![](images/741b779b0771434e947eeb3b97e3f27b.png)
 
 ## 软件
 
 使用 CH341 编程器可以直接烧录:
 
 1. 选择固件
-   ![](https://image.lceda.cn/oshwhub/pullImage/6af5bb98ebc747e1a1a4b9807b23b700.png)
+   ![](images/6af5bb98ebc747e1a1a4b9807b23b700.png)
 2. 选择芯片型号(此处使用 W25Q128FV,可用其他厂家 25Q 系列),点击编程后等待完成
-   ![](https://image.lceda.cn/oshwhub/pullImage/fe610e72d90240268f2d38f292fe5263.png)
-   ![](https://image.lceda.cn/oshwhub/pullImage/de18c702d9244a9aaa9e233f21ef942f.png)
+   ![](images/fe610e72d90240268f2d38f292fe5263.png)
+   ![](images/de18c702d9244a9aaa9e233f21ef942f.png)
 
 ## 组装流程
 
-![](https://image.lceda.cn/oshwhub/pullImage/76cfd258affa45768e2452df69f45f53.png)
+![](images/76cfd258affa45768e2452df69f45f53.png)
 
 ## 实物图
 
-![](https://image.lceda.cn/oshwhub/pullImage/39e4f1a5e16b42a99bb9309d74e868af.jpg)
-![](https://image.lceda.cn/oshwhub/pullImage/296450cc7ea54e7bbbe9a83c0704e6a3.jpg)
-![](https://image.lceda.cn/oshwhub/pullImage/dceed3eb1e3a4aebb4f33f15683b3f93.jpg)
+![](images/39e4f1a5e16b42a99bb9309d74e868af.jpg)
+![](images/296450cc7ea54e7bbbe9a83c0704e6a3.jpg)
+![](images/dceed3eb1e3a4aebb4f33f15683b3f93.jpg)
 
 ## WiFi 测试图
 
-![](https://image.lceda.cn/oshwhub/pullImage/5611cf2c241c466fac1e0960afc365df.jpg)
+![](images/5611cf2c241c466fac1e0960afc365df.jpg)
 
 ## 注意事项
 
